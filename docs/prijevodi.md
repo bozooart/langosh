@@ -24,7 +24,18 @@ Uz svaku lokaciju izbornika teme postoji lokacija po jeziku, npr. „Glavni izbo
 - **Bilo koja opcija ili njezin unos** – npr. Yoastov predložak naslova `wpseo_titles[title-home-wpseo]`. Upisuje se naziv opcije; vrijednost zadanog jezika ostaje u opciji, a ostali jezici su prijevodi.
 - **Tekstovi teme** prijavljeni s `langosh_t( 'naziv', 'Tekst na zadanom jeziku' )`. Tekst se pojavi na popisu kad administrator jednom otvori stranicu koja ga koristi.
 
-Tekstovi iz `.po/.mo` datoteka teme i dodataka ne prevode se ovdje – učitava ih WordPress prema lokalu jezika (npr. `languages/de_DE.mo` u temi).
+## Tekstovi teme i dodataka
+
+*Postavke → Langosh → Tekstovi teme* – kao WPML String Translation: svaki tekst koji tema ili dodatak ispisuje funkcijama `__()`, `_e()`, `esc_html__()`, `esc_attr_e()`, `_x()`, `_n()`… ima polje u svakom jeziku, **i u zadanom**. Gumbi, natpisi, poruke obrazaca i e-mailovi mijenjaju se bez diranja koda.
+
+- Tekstovi se pronalaze čitanjem PHP datoteka teme (i dodataka odabranih pod *Izvori tekstova*), pa ih ne treba nigdje prijavljivati. Novi tekst u kodu pojavi se na popisu sam.
+- Polje pokazuje tekst koji se sada prikazuje: u zadanom jeziku onaj iz koda, u ostalima prijevod iz `.mo` datoteke (npr. `languages/de_DE.mo` u temi).
+- Sprema se samo promijenjeno (oznaka *promijenjeno*) i ima prednost pred kodom i `.mo` datotekom. Polje vraćeno na izvorni tekst ili obrisano ponovno uzima tekst iz koda ili datoteke.
+- Tražilica, filtar po datoteci i *samo promijenjeni* olakšavaju dugačke popise. Šalju se samo izmijenjena polja, pa ni tisuće tekstova ne prelaze PHP-ov `max_input_vars`.
+- Za `_n()` postoje dva polja: jednina (za 1) i množina (za sve ostale brojeve).
+- Promjene vrijede na javnoj strani; admin zadržava tekstove svog jezika.
+
+Primjer: naziv tvrtke napisan drukčije u svim jezicima – u tražilicu se upiše naziv, a zatim se ispravi svako polje u kojem se pojavljuje.
 
 ## ACF
 

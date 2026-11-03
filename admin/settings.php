@@ -6,6 +6,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require LANGOSH_DIR . '/admin/gettext.php';
+
 add_action(
 	'admin_menu',
 	function () {
@@ -168,6 +170,22 @@ add_action(
 			update_option( 'langosh_strings', $all, true );
 		}
 
+		$back = '';
+
+		if ( 'teme' === $tab ) {
+			$source = isset( $_POST['izvor'] ) ? sanitize_text_field( wp_unslash( $_POST['izvor'] ) ) : '';
+
+			if ( $source && isset( $_POST['gt'] ) && class_exists( 'Langosh_Gettext' ) ) {
+				langosh_gettext_save( $source, (array) wp_unslash( $_POST['gt'] ) );
+			}
+			if ( isset( $_POST['sources_sent'] ) ) {
+				$settings['gettext'] = array_values( array_intersect( isset( $_POST['sources'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['sources'] ) ) : array(), array_keys( langosh_gettext_sources() ) ) );
+				Langosh::save_settings( $settings );
+			}
+
+			$back = $source ? '&izvor=' . rawurlencode( $source ) : '';
+		}
+
 		if ( 'alati' === $tab && isset( $_POST['langosh_tool'] ) ) {
 			$tool = sanitize_key( $_POST['langosh_tool'] );
 			$note = '';
@@ -193,7 +211,7 @@ add_action(
 		}
 		// phpcs:enable
 
-		wp_safe_redirect( admin_url( 'options-general.php?page=langosh&tab=' . $tab . '&updated=1' ) );
+		wp_safe_redirect( admin_url( 'options-general.php?page=langosh&tab=' . $tab . $back . '&updated=1' ) );
 		exit;
 	}
 );
@@ -208,6 +226,7 @@ function langosh_settings_page() {
 	$tabs = array(
 		'jezici'   => 'Jezici i sadržaj',
 		'tekstovi' => 'Tekstovi',
+		'teme'     => 'Tekstovi teme',
 		'pregled'  => 'Pregled prijevoda',
 		'alati'    => 'Alati',
 	);

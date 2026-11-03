@@ -88,6 +88,7 @@ wp langosh wpml-media             # uklanjanje WPML-ovih kopija medija
 | opcija `langosh` | jezici, zadani jezik, tipovi sadržaja, taksonomije, polja koja se kopiraju, opcije s prijevodima |
 | opcija `langosh_strings` | prijevodi tekstova po jeziku |
 | opcija `langosh_registry` | tekstovi koje je tema prijavila s `langosh_t()` |
+| opcija `langosh_gettext` | promijenjeni tekstovi teme i dodataka: `jezik => domena => ključ => tekst`; ključ je izvorni tekst, `kontekst\x04tekst` za `_x()`, a množina `_n()` ima nastavak `\x00n` |
 | `options_<kôd>_…` | ACF stranice opcija u jeziku koji nije zadani |
 | post meta `_langosh_media_<kôd>` | tekstovi slike u jeziku |
 | user meta `langosh_admin_lang` | jezik koji je korisnik odabrao u adminu |

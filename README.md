@@ -2,7 +2,7 @@
 
 Višejezičnost za WordPress u jednom dodatku: prijevodi stranica, objava, pojmova, izbornika i tekstova, ACF polja po jeziku te SEO oznake (`hreflang`, sitemap). Zamjenjuje WPML + WPML String Translation + WPML SEO na stranicama gdje je sadržaj u objavama, stranicama i ACF poljima.
 
-**Verzija 1.3.3** · WordPress 6.3+ · PHP 7.4+ · autor: BozooArt · licenca: [GPL v2 ili novija](LICENSE)
+**Verzija 1.4.0** · WordPress 6.3+ · PHP 7.4+ · autor: BozooArt · licenca: [GPL v2 ili novija](LICENSE)
 
 ## Zašto Langosh
 
@@ -26,7 +26,7 @@ Stranica na WPML-u? Vidi [Prelazak s WPML-a](docs/prelazak-s-wpml-a.md).
 | Vodič | Sadržaj |
 |---|---|
 | [Postavljanje](docs/postavljanje.md) | instalacija, jezici, što se prevodi, admin |
-| [Prijevodi](docs/prijevodi.md) | stranice i objave, pojmovi, izbornici, tekstovi, ACF, mediji |
+| [Prijevodi](docs/prijevodi.md) | stranice i objave, pojmovi, izbornici, tekstovi, tekstovi teme, ACF, mediji |
 | [Adrese i SEO](docs/adrese-i-seo.md) | mape jezika, slugovi, `hreflang`, sitemap, Yoast i Rank Math |
 | [Prelazak s WPML-a](docs/prelazak-s-wpml-a.md) | korak po korak, što se preuzima, povratak |
 | [Za programere](docs/za-programere.md) | funkcije, upiti, hookovi, kompatibilnost s WPML-om, WP-CLI |
@@ -42,6 +42,7 @@ inc/urls.php         mape jezika, trajne veze, preusmjeravanja
 inc/query.php        filtriranje upita po jeziku
 inc/seo.php          hreflang, sitemap, prebacivač jezika
 inc/strings.php      prijevodi tekstova (opcije, langosh_t)
+inc/gettext.php      tekstovi teme i dodataka (__(), _e()…) po jeziku
 inc/acf.php          ACF: opcije po jeziku, „Ista vrijednost u svim jezicima"
 inc/media.php        tekstovi medija po jeziku
 inc/compat.php       odgovori na wpml_* hookove
@@ -54,7 +55,6 @@ uninstall.php        brisanje dodatka: tablica i opcije (sadržaj ostaje)
 
 - Jedan način adresa: mape (`/en/`). Nema domena po jeziku ni parametra `?lang=` kao stalne adrese.
 - Baze trajnih veza (`/kategorija/`, slug tipa sadržaja) iste su u svim jezicima.
-- Tekstovi iz `.po/.mo` datoteka tema i dodataka dolaze iz jezičnih paketa WordPressa (prema lokalu jezika), ne prevode se u Langoshu.
 - Nema strojnog prevođenja ni uređivača prijevoda „jedno uz drugo".
 
 ## Licenca

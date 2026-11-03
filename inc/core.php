@@ -177,8 +177,11 @@ final class Langosh {
 		if ( is_admin() ) {
 			$referer = isset( $_SERVER['HTTP_REFERER'] ) ? (string) $_SERVER['HTTP_REFERER'] : '';
 
-			// admin-ajax.php called from a page of the site answers in that page's language.
-			if ( wp_doing_ajax() && $referer && false === strpos( $referer, '/wp-admin/' ) ) {
+			$script  = isset( $_SERVER['SCRIPT_NAME'] ) ? basename( (string) $_SERVER['SCRIPT_NAME'] ) : '';
+
+			// admin-ajax.php called, or admin-post.php sent a form, from a page of the site:
+			// answers and e-mails in that page's language.
+			if ( ( wp_doing_ajax() || 'admin-post.php' === $script ) && $referer && false === strpos( $referer, '/wp-admin/' ) ) {
 				self::$front   = true;
 				self::$current = self::lang_from_path( (string) wp_parse_url( $referer, PHP_URL_PATH ) );
 			} else {

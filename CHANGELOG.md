@@ -1,5 +1,9 @@
 # Promjene
 
+## 1.4.0 – 3. 11. 2026.
+- *Postavke → Langosh → Tekstovi teme*: svi tekstovi teme i odabranih dodataka (`__()`, `_e()`, `esc_html__()`, `_x()`, `_n()`…) kao polja po jeziku, uključujući zadani. Polja pokazuju tekst koji se sada prikazuje (kôd, odnosno `.mo` datoteka); sprema se samo promijenjeno, u opciju `langosh_gettext`, i ima prednost pred `.mo` datotekom. Tekstovi se pronalaze čitanjem PHP datoteka, bez registracije u kodu.
+- Obrazac s javne stranice poslan na `admin-post.php` obrađuje se u jeziku te stranice (prijevodi, lokal, e-mailovi), kao i AJAX.
+
 ## 1.3.3 – 29. 10. 2026.
 - Preuzimanje iz WPML-a uzima WPML-ov `display_code` kao kôd jezika kad se razlikuje od koda. WPML 5 regionalne jezike drži kao `en-us`, a u adresi ima `/en/`; Langosh kôd koristi kao mapu, pa bi se engleski preselio na `/en-us/`. Novi kôd dobivaju jezik, objave, pojmovi, izbornici, tekstovi, ACF opcije (`options_en-us_…` → `options_en_…`), tekstovi medija i spajanje ACF grupa.
 

@@ -12,4 +12,5 @@ $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}langosh" ); // phpcs:ignore W
 delete_option( 'langosh' );
 delete_option( 'langosh_strings' );
 delete_option( 'langosh_registry' );
+delete_option( 'langosh_gettext' );
 delete_metadata( 'user', 0, 'langosh_admin_lang', '', true );
