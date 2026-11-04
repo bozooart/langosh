@@ -15,6 +15,87 @@ add_filter( 'acf/settings/default_language', array( 'Langosh', 'default_lang' ) 
 add_filter( 'acf/settings/current_language', array( 'Langosh', 'current' ) );
 
 /**
+ * A field of an options page marked "Ista vrijednost u svim jezicima" is kept once, in the
+ * default language: every language reads and saves that one value (a video or a logo
+ * changed in one language changes in all). Returns the options ID of the default language
+ * when the field is such a field read in another language, '' otherwise.
+ */
+function langosh_acf_shared_options_id( $post_id, $field ) {
+	if ( ! is_string( $post_id ) || is_numeric( $post_id ) ) {
+		return '';
+	}
+
+	// A language that has never saved the page has no reference to the field, so
+	// get_field() passes a bare field without its settings: look it up by name.
+	if ( empty( $field['key'] ) && ! empty( $field['name'] ) && function_exists( 'acf_get_field' ) ) {
+		$found = acf_get_field( $field['name'] );
+		$field = $found ? $found : $field;
+	}
+	if ( empty( $field['langosh_copy'] ) ) {
+		return '';
+	}
+
+	foreach ( array_keys( Langosh::languages() ) as $code ) {
+		$suffix = '_' . $code;
+
+		if ( $code !== Langosh::default_lang() && strlen( $post_id ) > strlen( $suffix ) && substr( $post_id, -strlen( $suffix ) ) === $suffix ) {
+			$base = substr( $post_id, 0, -strlen( $suffix ) );
+
+			// Only options pages: posts, terms and users have a number in their ID.
+			return preg_match( '/\d/', $base ) ? '' : $base;
+		}
+	}
+
+	return '';
+}
+
+/*
+ * An options page in a language that has never been saved has no "_field" references, so
+ * get_field() would get a bare field (no settings, no formatting). The reference is the
+ * same in every language: it is taken from the default language.
+ */
+add_filter(
+	'acf/load_reference',
+	function ( $reference, $field_name, $post_id ) {
+		if ( $reference || ! is_string( $post_id ) || is_numeric( $post_id ) ) {
+			return $reference;
+		}
+
+		$base = langosh_acf_shared_options_id( $post_id, array( 'langosh_copy' => 1 ) );
+
+		return $base ? acf_get_reference( $field_name, $base ) : $reference;
+	},
+	10,
+	3
+);
+
+add_filter(
+	'acf/pre_load_value',
+	function ( $value, $post_id, $field ) {
+		$shared = langosh_acf_shared_options_id( $post_id, $field );
+		return $shared ? acf_get_value( $shared, $field ) : $value;
+	},
+	10,
+	3
+);
+
+add_filter(
+	'acf/pre_update_value',
+	function ( $check, $value, $post_id, $field ) {
+		$shared = langosh_acf_shared_options_id( $post_id, $field );
+
+		if ( ! $shared ) {
+			return $check;
+		}
+
+		acf_update_value( $value, $shared, $field );
+		return true;
+	},
+	10,
+	4
+);
+
+/**
  * Field types whose value is the ID of a post or term (or a list of them).
  */
 function langosh_acf_related_types() {
@@ -110,7 +191,7 @@ add_action(
 			$field,
 			array(
 				'label'        => 'Ista vrijednost u svim jezicima',
-				'instructions' => 'Langosh: pri spremanju se vrijednost upisuje u sve prijevode (datumi, cijene, brojevi). Vrijedi za polja prve razine; ponavljač, grupa i fleksibilni sadržaj kopiraju se cijeli.',
+				'instructions' => 'Langosh: pri spremanju se vrijednost upisuje u sve prijevode (slike, videi, datumi, cijene). Polje u ponavljaču kopira se redak po redak u retke koje prijevod ima; označen ponavljač, grupa ili fleksibilni sadržaj kopira se cijeli.',
 				'name'         => 'langosh_copy',
 				'type'         => 'true_false',
 				'ui'           => 1,
@@ -121,33 +202,40 @@ add_action(
 );
 
 /**
- * Fields of a post marked as the same in every translation, by name.
+ * Fields of a post marked as the same in every translation, by meta key. A field inside a
+ * repeater or flexible content stands for all its rows, with % for the row number
+ * ("items_%_media", "items_%_slides_%_media"); one inside a group is "group_field".
  */
 function langosh_acf_copy_fields( $post_id ) {
 	$fields = array();
 
 	foreach ( acf_get_field_groups( array( 'post_id' => $post_id ) ) as $group ) {
-		foreach ( (array) acf_get_fields( $group ) as $field ) {
-			if ( '' === (string) $field['name'] ) {
-				continue;
-			}
-			if ( ! empty( $field['langosh_copy'] ) ) {
-				$fields[ $field['name'] ] = $field;
-				continue;
-			}
-
-			// A marked field inside a repeater is listed as "repeater_%_field".
-			if ( 'repeater' === $field['type'] && ! empty( $field['sub_fields'] ) ) {
-				foreach ( $field['sub_fields'] as $sub ) {
-					if ( ! empty( $sub['langosh_copy'] ) && '' !== (string) $sub['name'] ) {
-						$fields[ $field['name'] . '_%_' . $sub['name'] ] = $sub;
-					}
-				}
-			}
-		}
+		langosh_acf_collect_copy( (array) acf_get_fields( $group ), '', $fields );
 	}
 
 	return $fields;
+}
+
+function langosh_acf_collect_copy( $list, $prefix, &$fields ) {
+	foreach ( $list as $field ) {
+		if ( '' === (string) $field['name'] ) {
+			continue;
+		}
+
+		$name = $prefix . $field['name'];
+
+		if ( ! empty( $field['langosh_copy'] ) ) {
+			$fields[ $name ] = $field;
+		} elseif ( 'repeater' === $field['type'] && ! empty( $field['sub_fields'] ) ) {
+			langosh_acf_collect_copy( $field['sub_fields'], $name . '_%_', $fields );
+		} elseif ( 'group' === $field['type'] && ! empty( $field['sub_fields'] ) ) {
+			langosh_acf_collect_copy( $field['sub_fields'], $name . '_', $fields );
+		} elseif ( 'flexible_content' === $field['type'] && ! empty( $field['layouts'] ) ) {
+			foreach ( $field['layouts'] as $layout ) {
+				langosh_acf_collect_copy( isset( $layout['sub_fields'] ) ? (array) $layout['sub_fields'] : array(), $name . '_%_', $fields );
+			}
+		}
+	}
 }
 
 /**
@@ -168,18 +256,22 @@ function langosh_acf_sync( $post_id ) {
 	}
 
 	foreach ( langosh_acf_copy_fields( $post_id ) as $name => $field ) {
-		// A field of a repeater: row by row, into the rows the translation has.
-		if ( false !== strpos( $name, '_%_' ) ) {
-			list( $repeater, $sub ) = explode( '_%_', $name, 2 );
+		// A field in rows: row by row, into the rows the translation has (rows hold texts
+		// in its own language, so they are neither added nor removed).
+		if ( false !== strpos( $name, '%' ) ) {
+			$pattern = '/^_?' . str_replace( '%', '\d+', preg_quote( $name, '/' ) ) . '$/';
+			$like    = str_replace( '\%', '%', $wpdb->esc_like( $name ) );
+			// phpcs:ignore WordPress.DB.PreparedSQL
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT meta_key, meta_value FROM $wpdb->postmeta WHERE post_id = %d AND ( meta_key LIKE %s OR meta_key LIKE %s )", $post_id, $like, '\_' . $like ) );
 
-			foreach ( $others as $other ) {
-				$rows = min( (int) get_post_meta( $post_id, $repeater, true ), (int) get_post_meta( $other, $repeater, true ) );
-
-				for ( $i = 0; $i < $rows; $i++ ) {
-					foreach ( array( "{$repeater}_{$i}_{$sub}", "_{$repeater}_{$i}_{$sub}" ) as $key ) {
-						if ( metadata_exists( 'post', $post_id, $key ) ) {
-							update_post_meta( $other, $key, wp_slash( get_post_meta( $post_id, $key, true ) ) );
-						}
+			foreach ( $rows as $row ) {
+				if ( ! preg_match( $pattern, $row->meta_key ) ) {
+					continue;
+				}
+				foreach ( $others as $other ) {
+					$key = ltrim( $row->meta_key, '_' );
+					if ( metadata_exists( 'post', $other, $key ) || metadata_exists( 'post', $other, '_' . $key ) ) {
+						update_post_meta( $other, $row->meta_key, wp_slash( maybe_unserialize( $row->meta_value ) ) );
 					}
 				}
 			}
@@ -187,7 +279,7 @@ function langosh_acf_sync( $post_id ) {
 			continue;
 		}
 
-		$where =$wpdb->prepare( 'meta_key IN ( %s, %s )', $name, '_' . $name );
+		$where = $wpdb->prepare( 'meta_key IN ( %s, %s )', $name, '_' . $name );
 
 		// A field with rows keeps them under "name_0_subfield".
 		if ( in_array( $field['type'], array( 'repeater', 'group', 'flexible_content' ), true ) ) {

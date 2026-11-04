@@ -40,7 +40,9 @@ Primjer: naziv tvrtke napisan drukčije u svim jezicima – u tražilicu se upi�
 ## ACF
 
 - **Stranice opcija** spremljene pod `options` vode se zasebno po jeziku (`options_en_…`). Jezik se bira u gornjoj traci admina, a obavijest na stranici kaže koji se jezik uređuje. Stranica opcija s vlastitim `post_id` zajednička je svim jezicima.
-- **Ista vrijednost u svim jezicima** – postavka svakog polja (sprema se uz polje i u `acf-json`). Pri spremanju objave vrijednost se upisuje u sve prijevode; unutar ponavljača kopira se redak po redak.
+- **Ista vrijednost u svim jezicima** – postavka svakog polja (sprema se uz polje i u `acf-json`; u PHP-u `'langosh_copy' => 1`). Namijenjena slikama, videima, datumima i cijenama: promjena u jednom jeziku vrijedi u svima.
+  - Na objavi se vrijednost pri spremanju upisuje u sve prijevode. Polje u ponavljaču (i u ponavljaču unutar ponavljača ili fleksibilnog sadržaja) kopira se redak po redak u retke koje prijevod ima; retke se ne dodaje ni briše, jer nose i tekstove u jeziku prijevoda. Novi redak (npr. još jedna slika u galeriji) dodaje se u svakom jeziku, sa svojim opisom.
+  - Na stranici opcija vrijednost postoji jednom, u zadanom jeziku: svi jezici je čitaju i spremaju.
 - **Polja koja pokazuju na objave ili pojmove** (post object, relationship, page link, taxonomy) na javnoj strani vraćaju inačicu u trenutnom jeziku. U novom prijevodu takva se polja odmah prebacuju na inačice u jeziku prijevoda.
 - **Pravila prikaza grupe polja** koja imenuju stranicu („Stranica je Kontakt", „Roditelj stranice je Usluge") vrijede i za prijevode te stranice.
 

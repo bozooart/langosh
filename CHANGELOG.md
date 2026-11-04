@@ -1,5 +1,10 @@
 # Promjene
 
+## 1.4.1 – 4. 11. 2026.
+- „Ista vrijednost u svim jezicima" radi i u ugniježđenim ponavljačima, grupama i fleksibilnom sadržaju (kopira se redak po redak u retke koje prijevod ima).
+- Na stranicama opcija takvo polje ima jednu vrijednost za sve jezike (npr. glavni video ili logo).
+- Stranica opcija u jeziku koji je još nikad nije spremio čita polja s njihovim postavkama i formatom (poveznica na polje uzima se iz zadanog jezika).
+
 ## 1.4.0 – 3. 11. 2026.
 - *Postavke → Langosh → Tekstovi teme*: svi tekstovi teme i odabranih dodataka (`__()`, `_e()`, `esc_html__()`, `_x()`, `_n()`…) kao polja po jeziku, uključujući zadani. Polja pokazuju tekst koji se sada prikazuje (kôd, odnosno `.mo` datoteka); sprema se samo promijenjeno, u opciju `langosh_gettext`, i ima prednost pred `.mo` datotekom. Tekstovi se pronalaze čitanjem PHP datoteka, bez registracije u kodu.
 - Obrazac s javne stranice poslan na `admin-post.php` obrađuje se u jeziku te stranice (prijevodi, lokal, e-mailovi), kao i AJAX.
