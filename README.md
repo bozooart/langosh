@@ -2,7 +2,7 @@
 
 Višejezičnost za WordPress u jednom dodatku: prijevodi stranica, objava, pojmova, izbornika i tekstova, ACF polja po jeziku te SEO oznake (`hreflang`, sitemap). Zamjenjuje WPML + WPML String Translation + WPML SEO na stranicama gdje je sadržaj u objavama, stranicama i ACF poljima.
 
-**Verzija 1.4.1** · WordPress 6.3+ · PHP 7.4+ · autor: BozooArt · licenca: [GPL v2 ili novija](LICENSE)
+**Verzija 1.4.2** · WordPress 6.3+ · PHP 7.4+ · autor: BozooArt · licenca: [GPL v2 ili novija](LICENSE)
 
 ## Zašto Langosh
 

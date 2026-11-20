@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Langosh
  * Description: Višejezičnost u jednom dodatku: prijevodi sadržaja, pojmova, izbornika i tekstova te SEO oznake (hreflang, sitemap) – bez dodatnih dodataka i bez usporavanja stranice.
- * Version: 1.4.1
+ * Version: 1.4.2
  * Author: BozooArt
  * Requires at least: 6.3
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LANGOSH_VERSION', '1.4.1' );
+define( 'LANGOSH_VERSION', '1.4.2' );
 define( 'LANGOSH_FILE', __FILE__ );
 define( 'LANGOSH_DIR', __DIR__ );
 

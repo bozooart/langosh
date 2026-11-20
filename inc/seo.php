@@ -41,8 +41,14 @@ function langosh_alternates( $all = false ) {
 
 		foreach ( Langosh::translations( $id ) as $code => $other ) {
 			if ( $other === $id || 'publish' === get_post_status( $other ) ) {
+				// Built in its own language, so %category% in the permalink keeps that language's
+				// term instead of the request's version of it (/clanak/…, not /article/…).
+				Langosh::switch_to( $code );
+				$link = get_permalink( $other );
+				Langosh::switch_to();
+
 				// In its own language: an original standing in for a missing version is linked in the request's language.
-				$urls[ $code ] = Langosh::url_lang( get_permalink( $other ), $code );
+				$urls[ $code ] = Langosh::url_lang( $link, $code );
 			}
 		}
 

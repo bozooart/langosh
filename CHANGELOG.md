@@ -1,5 +1,8 @@
 # Promjene
 
+## 1.4.2 – 20. 11. 2026.
+- Adrese inačica u drugom jeziku (prebacivač jezika, `hreflang`) grade se u jeziku te inačice. Prije je objava s `%category%` u trajnoj vezi dobivala slug kategorije iz jezika zahtjeva (npr. `/article/majcinstvo/` umjesto `/clanak/majcinstvo/`), pa su linkovi išli preko preusmjeravanja.
+
 ## 1.4.1 – 4. 11. 2026.
 - „Ista vrijednost u svim jezicima" radi i u ugniježđenim ponavljačima, grupama i fleksibilnom sadržaju (kopira se redak po redak u retke koje prijevod ima).
 - Na stranicama opcija takvo polje ima jednu vrijednost za sve jezike (npr. glavni video ili logo).
