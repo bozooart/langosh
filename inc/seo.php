@@ -94,9 +94,11 @@ function langosh_alternates( $all = false ) {
 	}
 
 	// Pages that are not translated objects (search, dates, posts of a type without languages).
-	if ( $all && ! $urls && ! is_404() && isset( $_SERVER['HTTP_HOST'], $_SERVER['REQUEST_URI'] ) ) {
+	if ( $all && ! $urls && ! is_404() && isset( $_SERVER['REQUEST_URI'] ) ) {
+		// The host comes from the site address: a forged Host header must not end up in hreflang.
+		$home = wp_parse_url( home_url() );
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-		$here = set_url_scheme( 'http://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'] );
+		$here = $home['scheme'] . '://' . $home['host'] . ( isset( $home['port'] ) ? ':' . $home['port'] : '' ) . $_SERVER['REQUEST_URI'];
 
 		foreach ( Langosh::languages() as $code => $language ) {
 			$urls[ $code ] = Langosh::url_lang( esc_url_raw( $here ), $code );

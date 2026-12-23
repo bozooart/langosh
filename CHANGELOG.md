@@ -1,5 +1,10 @@
 # Promjene
 
+## 1.5.0 – 23. 12. 2026.
+- Nadogradnja s GitHuba: ekran *Dodaci* nudi zadnje izdanje iz repozitorija `bozooart/langosh` (obavijest, „Pogledaj detalje” s popisom promjena, „Ažuriraj sada”, automatske nadogradnje). Zaglavlje `Update URI`, bez ključeva i dodatnih dodataka.
+- Izdanje nastaje oznakom `vX.Y.Z`: GitHub Action provjeri da je ista verzija u `langosh.php`, složi `langosh.zip` i objavi ga s popisom promjena iz ove datoteke.
+- `hreflang` na stranicama bez prijevoda (pretraga, arhive po datumu) gradi adresu iz adrese sjedišta, a ne iz zaglavlja `Host` zahtjeva.
+
 ## 1.4.2 – 20. 11. 2026.
 - Adrese inačica u drugom jeziku (prebacivač jezika, `hreflang`) grade se u jeziku te inačice. Prije je objava s `%category%` u trajnoj vezi dobivala slug kategorije iz jezika zahtjeva (npr. `/article/majcinstvo/` umjesto `/clanak/majcinstvo/`), pa su linkovi išli preko preusmjeravanja.
 

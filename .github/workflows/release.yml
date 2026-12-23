@@ -1,0 +1,46 @@
+name: Release
+
+# Pushing a tag "v1.5.0" publishes a release with langosh.zip, which sites then offer as an update.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag must match the plugin version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          header="$(sed -n 's/^ \* Version: *//p' langosh.php | tr -d '\r')"
+          constant="$(sed -n "s/^define( 'LANGOSH_VERSION', '\(.*\)' );.*/\1/p" langosh.php | tr -d '\r')"
+          echo "tag=$tag header=$header constant=$constant"
+          [ "$tag" = "$header" ] && [ "$tag" = "$constant" ]
+
+      - name: PHP syntax
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Build langosh.zip
+        run: |
+          mkdir -p build/langosh
+          git archive HEAD | tar -x -C build/langosh
+          rm -rf build/langosh/.github build/langosh/.gitattributes build/langosh/.gitignore
+          cd build && zip -r -q ../langosh.zip langosh
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '
+            /^## / { on = (index($0, "## " v) == 1) ; next }
+            on { print }
+          ' CHANGELOG.md | tr -d '\r' > notes.md
+          cat notes.md
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" langosh.zip --title "Langosh ${GITHUB_REF_NAME#v}" --notes-file notes.md

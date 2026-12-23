@@ -46,6 +46,22 @@ Koliko sadržaja po tipu ima prijevod u svakom jeziku i popis onoga što nedosta
 - **Okvir „Jezik i prijevodi"** na ekranu uređivanja: jezik objave, njezini prijevodi i dodavanje novog.
 - **Dodaj prijevod** stvara skicu s kopijom sadržaja, svih polja, predloška i istaknute slike; kategorije i nadređena stranica postavljaju se u jeziku prijevoda. SEO polja (Yoast, Rank Math) ostaju prazna, da se naslov izvornika nikad ne objavi greškom.
 
+## Nadogradnja
+
+Langosh se nadograđuje s GitHuba, iz repozitorija [bozooart/langosh](https://github.com/bozooart/langosh). Kad izađe novo izdanje, ekran *Dodaci* pokaže obavijest s poveznicom **Pogledaj detalje** (popis promjena) i **Ažuriraj sada**; mogu se uključiti i automatske nadogradnje. Postavke i prijevodi su u bazi i nadogradnja ih ne dira.
+
+- Provjera ide uz WordPressovu redovitu provjeru nadogradnji (dvaput dnevno), a odgovor GitHuba pamti se 6 sati. *Nadzorna ploča → Nadogradnje → Provjeri ponovno* pita odmah.
+- Verzije starije od 1.5.0 nemaju ovu mogućnost: na njih se 1.5.0 ili novija prenosi ručno, jednom.
+
+**Objava izdanja** (za održavatelja): povećati verziju u `langosh.php` (zaglavlje i `LANGOSH_VERSION`) i u `README.md`, dopisati promjene u `CHANGELOG.md`, pa objaviti oznaku:
+
+```
+git tag v1.5.1
+git push origin main v1.5.1
+```
+
+GitHub Action tada provjeri da oznaka odgovara verziji u `langosh.php`, složi `langosh.zip` i objavi izdanje s popisom promjena.
+
 ## Brisanje dodatka
 
 Deaktivacija ne mijenja ništa u bazi. **Brisanje** dodatka uklanja tablicu `{prefix}langosh` i opcije `langosh`, `langosh_strings`, `langosh_registry`; objave, pojmovi i izbornici ostaju (prijevodi postaju obične, nepovezane objave).

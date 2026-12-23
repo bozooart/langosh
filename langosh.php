@@ -2,18 +2,19 @@
 /**
  * Plugin Name: Langosh
  * Description: Višejezičnost u jednom dodatku: prijevodi sadržaja, pojmova, izbornika i tekstova te SEO oznake (hreflang, sitemap) – bez dodatnih dodataka i bez usporavanja stranice.
- * Version: 1.4.2
+ * Version: 1.5.0
  * Author: BozooArt
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Text Domain: langosh
+ * Update URI: https://github.com/bozooart/langosh
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LANGOSH_VERSION', '1.4.2' );
+define( 'LANGOSH_VERSION', '1.5.0' );
 define( 'LANGOSH_FILE', __FILE__ );
 define( 'LANGOSH_DIR', __DIR__ );
 
@@ -21,6 +22,7 @@ require LANGOSH_DIR . '/inc/core.php';
 require LANGOSH_DIR . '/inc/api.php';
 require LANGOSH_DIR . '/inc/strings.php';
 require LANGOSH_DIR . '/inc/gettext.php';
+require LANGOSH_DIR . '/inc/update.php';
 
 register_activation_hook( __FILE__, array( 'Langosh', 'install' ) );
 
